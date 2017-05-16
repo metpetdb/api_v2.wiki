@@ -17,7 +17,7 @@ Installation requires an internet connection.
        sudo ./install_metpetdb.sh
 
 ## Installation Stages
-The script is interactive and operates in the following stages:  
+The script is **interactive** and operates in the following stages:  
 (**  -- user input required)  
 (^^ -- this may take a while)  
 (op -- an optional step)
@@ -40,8 +40,8 @@ The script is interactive and operates in the following stages:
 12. Create the "api" virtual environment
 13. Install required Python packages
 14. Create "api.env" config
-15. Populate the legacy database from a data dump (op)
-    Provide the absolute system path to the data dump. e.g /home/metpetdb/Desktop/metpetdb_may2017.dmp
+15. Populate the legacy database from a data dump (op)  
+    * Provide the absolute system path to the data dump. e.g /home/metpetdb/Desktop/metpetdb_may2017.dmp
 16. Perform data model migrations from Django to postgreSQL
 17. Perform data migrations from metpetdb_legacy to metpetdb database (**)(^^)(op)
 18. Collect static
