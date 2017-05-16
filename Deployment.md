@@ -141,9 +141,9 @@ Finally, reconnect to the server and restart the API
 
 * Cannot find commands `workon`, `start_api`, `redeploy_api` etc.  
  
-  As the metpetdb user:
+  * As the metpetdb user:
 
-      source ~/.bashrc
+        source ~/.bashrc
 ## Future Improvements
 * Remove existing `start_api()` and `redeploy_api()` commands from the `.bashrc`, before appending new version of these commands.
 * Uninstallation script / flag
