@@ -1,3 +1,26 @@
+# Usage
+
+* Bulk upload endpoint for chemical analyses and samples. /api/bulkupload
+
+* Data is provided in a CSV stored on DropBox or in the form of JSON (used to resolve errors in the provided CSV).
+
+* The endpoint returns a JSON response. 
+  * Case 1: All entries are created successfully in the DB. The 'errors' field is each object is empty. The returned JSON is the serialization of the newly created entries.
+  * Case 2: Some fields in the CSV are invalid (missing required, invalid tye, etc.). No entries are created in the DB. The client receives a JSON response with an 'errors' field. The JSON returned contains object representations prior to serialization.
+  * Case 3: An entry violates a DB constraint. No entries are created in the DB. The client receives a JSON response with the corresponding db error in the 'errors' field. The JSON returned contains object representations prior to serialization.
+* The last object included in the response is a 'meta_header'. This describes the data stored in the CSV and the corresponding response. E.g ['latitude', 'longitude'] in the provided header correspond to 'locations_coords' in the serialized response.
+
+* Possible parameters:
+    * url: \<dropbox url of CSV\>  OR  json: \<fixed JSON\>
+    * template: "ChemicalAnalysesTemplate"  OR template: "SampleTemplate" 
+    * owner: \<id of owner\>
+
+Example usage with curl:
+``curl -H "Authorization: Token 1aa59d71d97a92586dbad1393568de08d06b089f" -H "Content-Type: application/json" -X POST -d '{"url": "https://www.dropbox.com/s/2w7tav2bmdag72t/sample.csv?dl=0", "template": "SampleTemplate", "owner": "999999999-c4ae-46f4-a9e4-d1f91c0b7447"}' http://localhost:8000/api/bulk_upload/``
+
+Reponse:
+``[{"location_error":"7","metamorpic_grade":"Chlorite Zone","collector_name":"Brandon D.","country":"USA","location_coords":"SRID=4326;POINT (7.86210012 46.01432423)","owner":"999999999-c4ae-46f4-a9e4-d1f91c0b7447","comment":["Comment on the sample"],"minerals":[{"name":"Silica","id":"84b2c797-9999-4c1c-9999-abd9fa6e012f","amount":"0"},{"name":"Quartz","id":"8d55b7df-9999-47d4-9999-f03d86c7934c","amount":"0"},{"name":"Mica","id":"4c0a0a62-9999-9999-a864-ad412f7dc238","amount":"0"}],"region":"Troy","rock_type_name":"Slate","rock_type_id":"7350ae34-9999-4aed-9999-d5f76456dee6","alias":"2","reference":"2000-038151","description":"Uber Sample","collection_date":"1995-07-29T00:00:00.000Z","errors":{},"location_name":"The U S of A","number":"1"},{"meta_header":[["number","number"],["alias","alias"],["region","region"],["country","country"],[["latitude","longitude"],"location_coords"],["collector_name","collector_name"],["collection_date","collection_date"],["comment","comment"],["location_name","location_name"],["rock_type_name","rock_type_name"],["reference","reference"],["description","description"],["metamorpic_grade","metamorpic_grade"],["mineral","minerals"]]}]`` 
+
 # Errors
 
 **Note:** Bulk Upload is an atomic operation. If an error occurs during the process, no entries are written to the DB.
