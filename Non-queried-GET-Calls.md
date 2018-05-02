@@ -6,7 +6,7 @@ Name     | Type               | Description
 Count    | Integer            | Total quantity of relevant elements
 Next     | String             | Link to next page object with subsequent 20 elements
 Previous | String             | Link to previous page object with previous 20 elements
-Results  | JSON Object Array  | List of 20 elements (JSON objects with relevant attributes)
+Results  | JSON Object Array  | List of 20 elements (JSON objects with specified attributes)
 
 # Available Subsections
 
