@@ -4,7 +4,7 @@
 * **GET** requests return JSON objects
 
 # Available Fields
-Specify which attributes of samples are to be displayed in the returned JSON object. Use format `/api/chemical_analyses/?fields={...}`. Multiple fields may be specified. If no fields are specified, all attributes will be displayed. The options are the following:
+Specify which attributes of analyses are to be displayed in the returned JSON object. Use format `/api/chemical_analyses/?fields={...}`. Multiple fields may be specified. If no fields are specified, all attributes will be displayed. The options are the following:
 * ID	
 * Mineral	
 * Owner
@@ -28,7 +28,7 @@ Specify which attributes of samples are to be displayed in the returned JSON obj
 * Subsample
 
 # Available Queries
-Specify specific values of certain attributes to filter which samples are to be displayed. Possible keys, values, and calls are shown below.
+Specify specific values of certain attributes to filter which analyses are to be displayed. Possible keys, values, and calls are shown below.
 
 Key               | Value                                | Example (`/api/chemical_analyses{..}`)
 ----------------- |--------------------------------------| ----------------------
