@@ -4,7 +4,7 @@ Subsection            | Example                                  | Fields
 ----------------------|------------------------------------------|------------
 Subsamples            | `GET /api/subsamples?fields=id`          | ID; Sample; Owner; Name; Version; Public_Data; Subsample_Type
 Subsample Types       | `GET /api/subsample_types/?fields=id`    | ID; Name
-Metamorphic Regions   | `GET /api/subsamples/?fields=id`         | ID; Name; Shape; Description; Label_Location; 
+Metamorphic Regions   | `GET /api/subsamples/?fields=id`         | ID; Name; Shape; Description; Label_Location
 Minerals              | `GET /api/minerals/?fields=id`           | ID; Name; Real_mineral
 Elements              | `GET /api/elements/?fields=id`           | ID; Name; Alternate_Name; Symbol; Atomic_Number; Weight; Order_ID
 Oxides                | `GET /api/oxides/?fields=id`             | ID; Oxidation_State; Species; Weight; Cations_Per_Oxide; Conversion_Factor; Order_ID; Element; 
