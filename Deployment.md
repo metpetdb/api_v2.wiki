@@ -124,6 +124,13 @@ Finally, reconnect to the server and restart the API
 
 ## Troubleshooting
 
+* Installation failed during PostgreSQL setup
+  * Likely caused by a version compatibility issue with the installation script
+  * Before running the script:
+    ```
+    sudo apt-get install postgresql-9.5-postgis-2.2 postgresql-9.5-postgis-scripts
+    ```
+
 * Installation failed during data migrations, database corrupted during install, etc.  
   * Delete the database and try running the installation script again  
     
