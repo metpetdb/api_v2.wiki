@@ -22,7 +22,8 @@ Specify which attributes of samples are to be displayed in the returned JSON obj
 * Date_Precision
 * Country Regions 
 * Collector_Name
-* Sesar_Number Rock_Type 
+* Sesar_Number 
+* Rock_Type 
 * Collector_ID
 * Metamorphic_Regions 
 * Metamorphic_Grades 
@@ -33,6 +34,7 @@ Specify specific values of certain attributes to filter which samples are to be 
 
 Key                 | Value                                    | Example (`/api/samples{..}`)
 ------------------- |------------------------------------------| ----------------------
+polygon_coords      | a closed polygon coordinates             | `/?&polygon_coords=[[40,-70],[35,-70],[35,-72],[40,-70]] `
 Minerals            | “name” attribute of mineral(s)           | `/?&Minerals=Biotite `
 Countries           | “country” attribute of sample            | `/?&Countries=Canada `
 References          | “name” attribute of reference(s)         | `/?&References=1999-063486 `
